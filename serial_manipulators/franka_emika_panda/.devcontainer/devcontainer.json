@@ -1,0 +1,33 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/cpp
+{
+
+	"name": "C++",
+	"build": {
+		"dockerfile": "Dockerfile",
+	},
+    "mounts": ["source=/tmp/.X11-unix, target=/tmp/.X11-unix,type=bind,consistency=cached"], // mount graphics drivers
+
+
+    // sets environment variables for the containers
+    "containerEnv": { "DISPLAY" : "unix:0"},
+
+    // permits the local user to connect to the X windows display
+    "initializeCommand": "xhost local:root",
+
+  // Configure tool-specific properties.
+  "customizations" : {
+    "jetbrains" : {
+      "plugins" : ["net.seesharpsoft.intellij.plugins.csv"],
+      "settings": {
+        "com.intellij:app:HttpConfigurable.use_proxy_pac": true
+      },
+      "backend" : "CLion"
+    }
+  },
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+    "remoteUser": "root",
+    "workspaceMount": "source=${localWorkspaceFolder}/,target=/root/cpp_workspace,type=bind",
+    "workspaceFolder": "/root/cpp_workspace"
+}
